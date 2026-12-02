@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Vowel Thief — A Word Game</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="top-bar">
+      <div class="top-title">🕵️‍♂️ THE VOWEL THIEF</div>
+      <div class="top-right">
+        <span id="best-score" class="best-score">BEST 0</span>
+        <button id="mute-button" type="button" class="mute-button">🔊 SOUND ON</button>
+      </div>
+    </header>
+    <main id="screen"></main>
+    <footer class="bottom-bar">
+      A word game with a twist: every round, the thief steals a different kind of letter.
+      Type letters to guess · H hint · M mute · No install, no network, just words.
+    </footer>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

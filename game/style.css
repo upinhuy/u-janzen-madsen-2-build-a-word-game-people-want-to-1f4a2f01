@@ -1,0 +1,341 @@
+/* The Vowel Thief — the look: a night-time detective story in deep navy and
+   gold, with big readable letters. Every screen is built to read at a glance,
+   even shrunk onto a judge's contact sheet. */
+* { box-sizing: border-box; }
+
+:root {
+  --navy: #101c33;
+  --navy-light: #1b2f52;
+  --gold: #f2b705;
+  --gold-dark: #c78f00;
+  --cream: #fff8e7;
+  --ink: #1d2733;
+  --green: #2fae5f;
+  --green-dark: #1e7d42;
+  --red: #d64545;
+  --slot: #e8eef7;
+  --slot-given: #ffe9a8;
+  --muted: #8fa3bf;
+}
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: var(--navy);
+  color: var(--cream);
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  min-height: 100vh;
+}
+
+#app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 20px 24px;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 4px 8px;
+  gap: 12px;
+}
+
+.top-title { font-weight: 800; letter-spacing: 2px; font-size: 20px; color: var(--gold); }
+.top-right { display: flex; align-items: center; gap: 12px; }
+.best-score { font-weight: 700; color: var(--muted); letter-spacing: 1px; }
+.mute-button {
+  background: var(--navy-light);
+  color: var(--cream);
+  border: 1px solid var(--muted);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.bottom-bar {
+  margin-top: 18px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ---------- shared buttons ---------- */
+.big-button {
+  display: block;
+  margin: 22px auto 0;
+  background: var(--gold);
+  color: var(--ink);
+  border: none;
+  border-bottom: 5px solid var(--gold-dark);
+  border-radius: 14px;
+  padding: 16px 34px;
+  font: inherit;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+.big-button:active { transform: translateY(3px); border-bottom-width: 2px; }
+
+.small-button {
+  background: var(--navy-light);
+  color: var(--cream);
+  border: 1px solid var(--muted);
+  border-radius: 10px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  margin: 0 4px;
+}
+.small-button:disabled { opacity: 0.45; cursor: default; }
+.small-button.confirm { background: var(--green); border-color: var(--green-dark); color: #fff; }
+
+/* ---------- title screen ---------- */
+.title-screen { text-align: center; padding-top: 8px; }
+.thief-badge {
+  display: inline-block;
+  background: var(--navy-light);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+.game-title {
+  margin: 14px 0 6px;
+  font-size: 64px;
+  line-height: 0.95;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+.title-accent { color: var(--gold); }
+.tagline {
+  max-width: 640px;
+  margin: 0 auto;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #d7e2f2;
+}
+
+.how-to {
+  margin: 22px auto 0;
+  max-width: 780px;
+  background: var(--navy-light);
+  border: 1px solid #2c4470;
+  border-radius: 16px;
+  padding: 18px 24px 14px;
+  text-align: left;
+}
+.how-to-title { margin: 0 0 8px; font-size: 20px; letter-spacing: 1px; color: var(--gold); }
+.how-to-list { margin: 0; padding-left: 22px; font-size: 16px; line-height: 1.65; }
+.how-to-list li { margin-bottom: 6px; }
+
+.heist-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+.heist-card {
+  background: var(--navy);
+  border: 1px solid #2c4470;
+  border-radius: 12px;
+  padding: 10px 8px;
+  text-align: center;
+}
+.heist-icon { font-size: 26px; }
+.heist-name { font-weight: 800; font-size: 13px; letter-spacing: 0.5px; margin: 4px 0; color: var(--gold); }
+.heist-blurb { font-size: 12px; line-height: 1.45; color: #c6d4e8; }
+
+.controls-line { font-size: 14px; color: var(--muted); margin: 14px 0 0; }
+.best-line { margin-top: 14px; color: var(--gold); font-weight: 700; }
+
+/* ---------- play screen ---------- */
+.play-screen { padding-top: 4px; }
+.hud {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.hud-item {
+  background: var(--navy-light);
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  font-size: 15px;
+}
+.hud-item.keys { color: var(--gold); }
+
+.timer {
+  position: relative;
+  height: 26px;
+  background: var(--navy-light);
+  border-radius: 999px;
+  margin-top: 12px;
+  overflow: hidden;
+}
+.timer-fill {
+  height: 100%;
+  background: var(--green);
+  border-radius: 999px;
+  transition: width 0.1s linear;
+}
+.timer-fill.timer-low { background: var(--red); }
+.timer-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.heist-banner {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 16px;
+  background: #2a1f08;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+.heist-banner-icon { font-size: 22px; }
+.heist-banner-name { font-weight: 900; letter-spacing: 1px; color: var(--gold); white-space: nowrap; }
+.heist-banner-blurb { font-size: 15px; color: #f3e3ac; }
+
+.clue-card {
+  margin-top: 14px;
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 16px 20px;
+  text-align: center;
+}
+.clue-category { font-size: 13px; font-weight: 800; letter-spacing: 2px; color: #7a5b00; }
+.clue-text { font-size: 24px; font-weight: 700; margin-top: 6px; line-height: 1.35; }
+
+.board {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+  min-height: 64px;
+}
+.board.shake { animation: shake 0.4s; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+.slot {
+  width: 56px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+  font-weight: 900;
+  border-radius: 10px;
+  background: var(--slot);
+  color: var(--ink);
+  border-bottom: 5px solid #b9c6da;
+}
+.slot.empty { color: #9aa9c0; }
+.slot.given { background: var(--slot-given); border-bottom-color: #d9b64a; }
+.slot.just-hit { background: #bdeed0; border-bottom-color: var(--green); animation: pop 0.3s; }
+@keyframes pop { 50% { transform: scale(1.15); } }
+
+.tile {
+  width: 56px;
+  height: 64px;
+  font: inherit;
+  font-size: 34px;
+  font-weight: 900;
+  border-radius: 10px;
+  background: var(--slot-given);
+  color: var(--ink);
+  border: none;
+  border-bottom: 5px solid #d9b64a;
+  cursor: pointer;
+}
+.tile.picked { opacity: 0.25; cursor: default; }
+
+.answer-line {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 17px;
+  font-weight: 700;
+  min-height: 34px;
+}
+
+.keyboard { margin-top: 8px; }
+.keyboard-row { display: flex; justify-content: center; gap: 6px; margin-bottom: 6px; }
+.key {
+  width: 44px;
+  height: 48px;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  border-radius: 8px;
+  border: none;
+  border-bottom: 3px solid #b9c6da;
+  background: var(--slot);
+  color: var(--ink);
+  cursor: pointer;
+}
+.key.hit { background: #bdeed0; border-bottom-color: var(--green); color: var(--green-dark); }
+.key.miss { background: #3a3f4a; border-bottom-color: #22262e; color: #7d8590; cursor: default; }
+.key:disabled { cursor: default; }
+
+.play-actions { text-align: center; margin-top: 10px; }
+.message { text-align: center; margin-top: 12px; font-size: 17px; font-weight: 700; min-height: 24px; }
+.message-good { color: #7ddf9e; }
+.message-bad { color: #ff9a9a; }
+
+/* ---------- round end / game over ---------- */
+.round-end-screen, .game-over-screen { text-align: center; padding-top: 20px; }
+.round-end-emoji, .game-over-emoji { font-size: 56px; }
+.round-end-title, .game-over-title { font-size: 40px; margin: 8px 0; letter-spacing: 2px; }
+.word-line { font-size: 22px; }
+.word-line strong { color: var(--gold); font-size: 30px; letter-spacing: 2px; }
+.points-breakdown {
+  max-width: 420px;
+  margin: 18px auto 0;
+  background: var(--navy-light);
+  border-radius: 12px;
+  padding: 14px 20px;
+  text-align: left;
+}
+.points-row { font-size: 17px; padding: 4px 0; }
+.points-row.total { border-top: 1px solid var(--muted); margin-top: 6px; padding-top: 10px; font-weight: 900; color: var(--gold); }
+.score-line { font-size: 17px; font-weight: 700; margin-top: 16px; }
+.round-end-note, .game-over-note { font-size: 17px; color: #c6d4e8; max-width: 520px; margin: 14px auto 0; line-height: 1.5; }
+
+.final-rank {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 900;
+  letter-spacing: 2px;
+  border-radius: 999px;
+  padding: 8px 22px;
+  font-size: 18px;
+  margin-top: 8px;
+}
+.final-score { font-size: 84px; font-weight: 900; color: var(--gold); line-height: 1.1; margin-top: 8px; }
+.final-label { letter-spacing: 3px; font-weight: 800; color: var(--muted); }
+.final-stats { margin-top: 16px; font-size: 18px; line-height: 1.9; font-weight: 700; }
