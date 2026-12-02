@@ -35,7 +35,9 @@ function stagePlay() {
     if (hidden.length >= 2) {
       game = candidate;
       guessLetter(game.board.slots, hidden[0], game.tried);
-      game.message = `Nice! ${hidden[0]} is in the word — keep going!`;
+      const word = candidate.board.slots.map((slot) => slot.letter).join('');
+      const count = word.split('').filter((letter) => letter === hidden[0]).length;
+      game.message = `Nice! ${hidden[0]} appears ${count} time${count === 1 ? '' : 's'} in the word.`;
       break;
     }
   }

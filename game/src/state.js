@@ -81,7 +81,7 @@ export function currentRound(game) {
 export function winRound(game) {
   const breakdown = {
     base: SOLVE_BASE_POINTS,
-    time: Math.round(game.secondsLeft) * TIME_BONUS_PER_SECOND,
+    time: Math.ceil(game.secondsLeft) * TIME_BONUS_PER_SECOND,
     keys: game.keys * KEY_BONUS_POINTS,
     streak: game.streak * STREAK_BONUS_PER_STREAK,
   };
