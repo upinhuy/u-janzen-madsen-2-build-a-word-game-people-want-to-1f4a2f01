@@ -40,7 +40,7 @@ function stagePlay() {
     }
   }
   game.secondsLeft = 31;
-  game.score = 120;
+  game.score = 0;
   return game;
 }
 
@@ -49,7 +49,6 @@ function stageEnd() {
   const game = newGame(SHOT_SEED);
   startRound(game);
   game.secondsLeft = 28;
-  game.score = 120;
   for (const slot of game.board.slots) {
     if (!slot.revealed) slot.guessed = true;
   }
